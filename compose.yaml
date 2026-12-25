@@ -1,0 +1,19 @@
+services:
+  payment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MODULE: payment-service
+    ports:
+      - "8081:8081"
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MODULE: gateway
+    depends_on:
+      - payment-service
+    ports:
+      - "8080:8080"
